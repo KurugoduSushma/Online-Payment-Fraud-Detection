@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Payments Fraud Detection</title>
+    <style>
+        body {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; font-family: 'Segoe UI', sans-serif; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 40px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.2); width: 400px; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        h2 { text-align: center; color: #00d4ff; text-transform: uppercase; letter-spacing: 2px; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 5px; border: none; background: rgba(255,255,255,0.9); box-sizing: border-box; }
+        button { width: 100%; padding: 14px; background: #00d4ff; border: none; color: black; font-weight: bold; border-radius: 5px; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:hover { background: #0099cc; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Online Payments Fraud Detection</h2>
+        <form action="/predict" method="POST">
+            <input type="number" name="step" placeholder="Step Number" required>
+            <select name="type">
+                <option value="PAYMENT">Payment</option>
+                <option value="TRANSFER">Transfer</option>
+                <option value="CASH_OUT">Cash Out</option>
+                <option value="DEBIT">Debit</option>
+                <option value="CASH_IN">Cash In</option>
+            </select>
+            <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+            <input type="number" step="0.01" name="oldbalanceOrg" placeholder="Old Balance Origin" required>
+            <input type="number" step="0.01" name="newbalanceOrig" placeholder="New Balance Origin" required>
+            <input type="number" step="0.01" name="oldbalanceDest" placeholder="Old Balance Dest" required>
+            <input type="number" step="0.01" name="newbalanceDest" placeholder="New Balance Dest" required>
+            <button type="submit">ANALYZE TRANSACTION</button>
+        </form>
+    </div>
+</body>
+</html>
